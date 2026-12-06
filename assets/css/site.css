@@ -1,0 +1,174 @@
+/* Fourth National Climate Assessment redesign
+   Type: Spectral (a screen serif with a scientific, report-like voice), Karla for navigation.
+   One bold device: the report's own numbered key messages, set as large light numerals. */
+
+:root {
+  --mist: #e8eeec;
+  --paper: #f5f8f7;
+  --ink: #15201e;
+  --muted: #475653;
+  --water: #123f47;
+  --canopy: #2d4a32;
+  --ochre: #9c7424;
+  --rule: #c3cfcb;
+
+  --serif: "Spectral", Georgia, serif;
+  --sans: "Karla", "Helvetica Neue", Arial, sans-serif;
+
+  --measure: 36rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.375rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --step-3: clamp(2.2rem, 1.4rem + 3.4vw, 3.6rem);
+  --step-4: clamp(2.8rem, 1.3rem + 6.4vw, 6.25rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.65 var(--serif);
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--water); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.12; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; background: var(--water); color: #fff; padding: 0.6rem 1rem; font-family: var(--sans); }
+.skip:focus { top: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1rem var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+.wordmark { font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none; }
+.wordmark span { font-weight: 500; color: var(--muted); }
+.masthead ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.masthead nav a {
+  display: inline-block; padding: 0.25rem 0;
+  font-weight: 500; font-size: 1rem; color: var(--ink); text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.masthead nav a:hover { border-bottom-color: var(--rule); }
+.masthead nav a[aria-current="page"] { border-bottom-color: var(--water); font-weight: 700; }
+
+/* ---------- Home hero ---------- */
+.hero { position: relative; background: #0c1614; color: #f2f5f3; overflow: hidden; }
+.hero__img { width: 100%; height: min(88vh, 52rem); min-height: 26rem; object-fit: cover; opacity: 0.85; }
+.hero__text {
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(2rem, 7vw, 5rem);
+  max-width: 62rem;
+}
+.hero h1 { font-size: var(--step-4); font-weight: 300; line-height: 0.98; letter-spacing: -0.015em; text-wrap: balance; }
+.hero p { margin: 1.1rem 0 0; font-size: var(--step-1); font-style: italic; font-weight: 300; max-width: 30rem; line-height: 1.4; }
+
+/* ---------- Overview ---------- */
+.overview {
+  display: grid; gap: 1rem 4rem;
+  max-width: 72rem; margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+}
+@media (min-width: 56rem) { .overview { grid-template-columns: 14rem minmax(0, var(--measure)); } }
+.overview h2 { font-family: var(--sans); font-weight: 700; font-size: var(--step-0); color: var(--canopy); padding-top: 0.4rem; }
+.overview__body p, .overview__body ul { margin: 0 0 1.1em; }
+.overview__lede { font-size: var(--step-2); line-height: 1.35; font-weight: 300; }
+.overview__body ul { padding-left: 1.1em; }
+.overview__body li { margin-bottom: 0.5em; }
+.overview__body li::marker { color: var(--canopy); }
+
+/* ---------- Chapter panels ---------- */
+.chapters { padding: 0 var(--gutter) clamp(3rem, 8vw, 6rem); max-width: 90rem; margin: 0 auto; }
+.chapters h2 { font-size: var(--step-3); font-weight: 300; }
+.chapters__intro { margin: 0.6rem 0 2rem; color: var(--muted); max-width: var(--measure); }
+.chapters__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 56rem) { .chapters__list { grid-template-columns: repeat(3, 1fr); } }
+.chapter-panel a {
+  position: relative; display: block; height: 100%; min-height: 26rem;
+  color: #f4f7f6; text-decoration: none; overflow: hidden; border-radius: 2px;
+  background: var(--water);
+}
+@media (min-width: 56rem) { .chapter-panel a { min-height: 36rem; } }
+.chapter-panel__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.chapter-panel__text {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: grid; gap: 0.35rem;
+  padding: 4rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(9, 22, 20, 0.92) 0%, rgba(9, 22, 20, 0.7) 55%, rgba(9, 22, 20, 0) 100%);
+}
+.chapter-panel__number { font-family: var(--sans); font-weight: 700; font-size: var(--step--1); }
+.chapter-panel__title { font-size: var(--step-3); font-weight: 300; font-style: italic; line-height: 1; }
+.chapter-panel__lede { font-size: 1rem; line-height: 1.5; }
+.chapter-panel a:hover .chapter-panel__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-panel__img { transition: transform 0.6s ease; }
+  .chapter-panel a:hover .chapter-panel__img { transform: scale(1.03); }
+}
+
+/* ---------- Chapter page ---------- */
+.chapter__head { position: relative; background: #0c1614; color: #f4f7f6; }
+.chapter__img { width: 100%; height: min(62vh, 36rem); min-height: 18rem; object-fit: cover; opacity: 0.9; }
+.chapter__title {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 5rem var(--gutter) clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(to top, rgba(9, 22, 20, 0.85), rgba(9, 22, 20, 0));
+}
+.chapter__number { margin: 0 0 0.3rem; font-family: var(--sans); font-weight: 700; font-size: var(--step--1); }
+.chapter h1 { font-size: var(--step-4); font-weight: 300; font-style: italic; line-height: 1; }
+
+.chapter__lede {
+  max-width: calc(var(--measure) + 10rem); margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 1rem;
+  font-size: var(--step-2); font-weight: 300; line-height: 1.35;
+}
+
+.messages {
+  list-style: none; margin: 0 auto; padding: 1rem var(--gutter) 2rem;
+  max-width: calc(var(--measure) + 10rem);
+}
+.message {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem;
+  padding: 2rem 0; border-top: 1px solid var(--rule);
+}
+@media (min-width: 40rem) { .message { grid-template-columns: 7rem minmax(0, 1fr); gap: 0 2rem; } }
+.message__number {
+  font-size: clamp(3.25rem, 2rem + 6vw, 6.5rem); font-weight: 300; line-height: 0.8;
+  color: var(--water);
+  font-variant-numeric: lining-nums;
+}
+.message h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.3; }
+.message p { margin: 0.7rem 0 0; }
+
+.next { max-width: calc(var(--measure) + 10rem); margin: 0 auto; padding: 0 var(--gutter) clamp(3rem, 8vw, 6rem); }
+.next a {
+  display: grid; gap: 0.2rem;
+  padding: 1.5rem 0 0; border-top: 2px solid var(--ink);
+  color: var(--ink); text-decoration: none;
+}
+.next__label { font-family: var(--sans); font-weight: 700; font-size: var(--step--1); color: var(--muted); }
+.next__title { font-size: var(--step-3); font-weight: 300; font-style: italic; }
+.next a:hover .next__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+
+.notfound { max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: clamp(4rem, 10vw, 8rem) var(--gutter); }
+.notfound h1 { font-size: var(--step-3); font-weight: 300; margin-bottom: 1rem; }
+
+/* ---------- Footer ---------- */
+.colophon {
+  background: var(--water); color: #e6eeec;
+  padding: 2.5rem var(--gutter) 3rem;
+  font-size: var(--step--1); line-height: 1.6;
+}
+.colophon p { max-width: 46rem; margin: 0 0 0.8rem; }
+.colophon strong { font-family: var(--sans); font-weight: 700; }
+.colophon cite { font-style: italic; }
+.colophon__meta { opacity: 0.8; }
